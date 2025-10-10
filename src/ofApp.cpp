@@ -3,9 +3,10 @@
 //--------------------------------------------------------------
 void ofApp::setup()
 {
-	triangle.addVertex(glm::vec3(0.0, 0.0, 0.0));
-	triangle.addVertex(glm::vec3(0.0, 768.0, 0.0));
-	triangle.addVertex(glm::vec3(1024.0, 768.0, 0.0));
+	triangle.addVertex(glm::vec3(-1.0f, 1.0f, 0.0f));
+	triangle.addVertex(glm::vec3(-1.0f, -1.0f, 0.0f));
+	triangle.addVertex(glm::vec3(1.0f, -1.0f, 0.0f));
+	shader.load("first.vert", "first.frag");
 }
 
 //--------------------------------------------------------------
@@ -17,7 +18,9 @@ void ofApp::update()
 //--------------------------------------------------------------
 void ofApp::draw()
 { 
+	shader.begin();
 	triangle.draw();
+	shader.end();
 }
 
 //--------------------------------------------------------------
